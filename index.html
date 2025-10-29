@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TebakAja! - Daftar & Main</title>
+    <link rel="icon" href="assets/favicon.png" />
+
+    <link rel="stylesheet" href="assets/css/login-page.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- 🎯 HEADER -->
+      <div class="header">
+        <h1>TebakAja!</h1>
+        <p>Test kejeniusanmu sekarang!</p>
+      </div>
+
+      <!-- 🎪 LOGIN BOX -->
+      <div class="login-box" id="login-box">
+        <!-- REGISTER FORM -->
+        <form id="register-form">
+          <h2>Daftar & Main</h2>
+
+          <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Masukkan nama kamu"
+            />
+            <div class="error-message" id="name-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="email@contoh.com"
+            />
+            <div class="error-message" id="email-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Nomor Telepon</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="08xxxxxxxxxx"
+            />
+            <div class="error-message" id="phone-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Avatar</label>
+            <div class="avatar-selection">
+              <div class="avatar-option selected" data-avatar="🐱">🐱</div>
+              <div class="avatar-option" data-avatar="🐶">🐶</div>
+              <div class="avatar-option" data-avatar="🐼">🐼</div>
+              <div class="avatar-option" data-avatar="🦊">🦊</div>
+              <div class="avatar-option" data-avatar="🐸">🐸</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            🎮 Daftar & Main Sekarang!
+          </button>
+
+          <div class="switch-mode">
+            Atau main sebagai <a href="#" id="switch-to-guest">Guest</a>
+          </div>
+        </form>
+
+        <!-- GUEST FORM -->
+        <form id="guest-form" style="display: none">
+          <h2>Main sebagai Guest</h2>
+          <p style="margin-bottom: 20px; opacity: 0.7">
+            Progress akan tersimpan di perangkat ini.
+          </p>
+
+          <div class="form-group">
+            <label>Pilih Avatar</label>
+            <div class="avatar-selection">
+              <div class="avatar-option selected" data-avatar="🐱">🐱</div>
+              <div class="avatar-option" data-avatar="🐶">🐶</div>
+              <div class="avatar-option" data-avatar="🐼">🐼</div>
+              <div class="avatar-option" data-avatar="🦊">🦊</div>
+              <div class="avatar-option" data-avatar="🐸">🐸</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-guest">
+            🎮 Main sebagai Guest
+          </button>
+
+          <div class="switch-mode">
+            Atau <a href="#" id="switch-to-register">Daftar Akun</a>
+          </div>
+        </form>
+
+        <!-- Scroll indicator untuk layar kecil -->
+        <div
+          class="scroll-indicator"
+          id="scroll-indicator"
+          style="display: none"
+        >
+          🔽 Scroll untuk melihat lebih banyak
+        </div>
+      </div>
+
+      <!-- 🦶 FOOTER -->
+      <div class="footer">© 2025 TebakAja! - Test kejeniusanmu sekarang!</div>
+    </div>
+
+    <script src="assets/js/login-page.js"></script>
+  </body>
+</html>

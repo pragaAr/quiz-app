@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TebakAja!</title>
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="stylesheet" href="assets/css/quiz.css" />
+  </head>
+  <body>
+    <!-- 🎊 CONFETTI GIF ELEMENTS -->
+    <div class="confetti-container" id="confetti-container">
+      <img
+        src="assets/animation/confetti.gif"
+        class="confetti-gif center"
+        id="confetti-center"
+        alt="Confetti Celebration"
+      />
+      <img
+        src="assets/animation/confetti.gif"
+        class="confetti-gif corner top-left"
+        id="confetti-tl"
+        alt="Confetti Celebration"
+      />
+      <img
+        src="assets/animation/confetti.gif"
+        class="confetti-gif corner top-right"
+        id="confetti-tr"
+        alt="Confetti Celebration"
+      />
+      <img
+        src="assets/animation/confetti.gif"
+        class="confetti-gif corner bottom-left"
+        id="confetti-bl"
+        alt="Confetti Celebration"
+      />
+      <img
+        src="assets/animation/confetti.gif"
+        class="confetti-gif corner bottom-right"
+        id="confetti-br"
+        alt="Confetti Celebration"
+      />
+    </div>
+
+    <!-- OVERLAY FOR POPUPS -->
+    <div class="popup-overlay" id="popup-overlay"></div>
+
+    <div class="container">
+      <!-- 🏆 HEADER -->
+      <div class="header">
+        <div class="user-profile">
+          <div class="avatar-selector" id="avatar-btn">🐱</div>
+          <div id="username">Player</div>
+        </div>
+        <div id="streak-counter">🔥 Streak: 0</div>
+        <div id="score-display">⭐ Score: 0</div>
+      </div>
+
+      <!-- ❤️ LIVES DISPLAY -->
+      <div class="lives-container">
+        <div class="life">❤️</div>
+        <div class="life">❤️</div>
+        <div class="life">❤️</div>
+      </div>
+
+      <!-- 🔥 ATTEMPTS COUNTER -->
+      <div class="attempts-counter">
+        <span>Kesempatan:</span>
+        <div class="attempt">1</div>
+        <div class="attempt">2</div>
+        <div class="attempt">3</div>
+      </div>
+
+      <!-- 📊 PROGRESS -->
+      <div class="progress-container">
+        <div class="progress-info">
+          <span id="level-display">Level 1</span>
+          <span id="question-counter">1/5</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 🎯 QUIZ BOX -->
+      <div id="quiz-box">
+        <div class="level-badge" id="level-badge">Level 1</div>
+        <div id="timer">Waktu: 3 detik</div>
+        <p id="question">Loading pertanyaan...</p>
+        <div id="answers"></div>
+
+        <div class="action-buttons">
+          <button
+            id="tryagain-btn"
+            class="action-btn"
+            data-tooltip="Ulangi (❤️ -1)"
+          >
+            🔁 Ulangi
+          </button>
+          <button
+            id="nextlevel-btn"
+            class="action-btn"
+            data-tooltip="Next Level"
+          >
+            🚀 Next Level
+          </button>
+          <button id="share-btn" class="action-btn" data-tooltip="Share">
+            📲 Share
+          </button>
+          <button id="theme-btn" class="action-btn" data-tooltip="Theme">
+            🎨 Theme
+          </button>
+          <button
+            id="achievement-btn"
+            class="action-btn"
+            data-tooltip="Achievements"
+          >
+            🏆 Achievements
+          </button>
+        </div>
+
+        <p id="result"></p>
+        <div id="announcement" class="sr-only" aria-live="polite"></div>
+      </div>
+
+      <!-- 🦶 FOOTER -->
+      <div class="footer">© 2025 TebakAja! - Test kejeniusanmu sekarang!</div>
+    </div>
+
+    <!-- 🏅 ACHIEVEMENT POPUP -->
+    <div class="achievement-popup" id="achievement-popup">
+      <div class="close-badge" onclick="closeAchievement()">✕</div>
+      <div class="achievement-icon" id="achievement-icon">🏆</div>
+      <h3 id="achievement-title">Achievement Unlocked!</h3>
+      <p id="achievement-desc">Description here</p>
+    </div>
+
+    <!-- 🏆 ACHIEVEMENTS LIST -->
+    <div class="achievements-list" id="achievements-list">
+      <div class="close-badge" onclick="closeAchievements()">✕</div>
+      <h2>🏆 Pencapaian Kamu</h2>
+      <div id="achievements-container"></div>
+    </div>
+
+    <!-- 🎨 THEME SELECTOR -->
+    <div class="theme-selector" id="theme-selector">
+      <div class="close-badge" onclick="closeThemeSelector()">✕</div>
+      <div id="theme-container">
+        <div
+          class="theme-option"
+          style="background: linear-gradient(135deg, #fddb92, #d1fdff)"
+          onclick="setTheme('default')"
+        >
+          Default
+        </div>
+        <div
+          class="theme-option"
+          style="background: linear-gradient(135deg, #667eea, #764ba2)"
+          onclick="setTheme('purple')"
+        >
+          Purple
+        </div>
+        <div
+          class="theme-option"
+          style="background: linear-gradient(135deg, #f093fb, #f5576c)"
+          onclick="setTheme('pink')"
+        >
+          Pink
+        </div>
+        <div
+          class="theme-option"
+          style="background: linear-gradient(135deg, #4facfe, #00f2fe)"
+          onclick="setTheme('blue')"
+        >
+          Blue
+        </div>
+        <div
+          class="theme-option"
+          style="background: linear-gradient(135deg, #43e97b, #38f9d7)"
+          onclick="setTheme('green')"
+        >
+          Green
+        </div>
+        <div
+          class="theme-option"
+          style="background: linear-gradient(135deg, #fa709a, #fee140)"
+          onclick="setTheme('sunset')"
+        >
+          Sunset
+        </div>
+        <div
+          class="theme-option"
+          style="background: linear-gradient(135deg, #a1c4fd, #c2e9fb)"
+          onclick="setTheme('mintsky')"
+        >
+          Mint Sky
+        </div>
+        <div
+          class="theme-option"
+          style="background: linear-gradient(135deg, #ffecd2, #fcb69f)"
+          onclick="setTheme('peach')"
+        >
+          Peach Dream
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔊 AUDIO ELEMENTS -->
+    <audio
+      id="sound-correct"
+      src="assets/audio/great.wav"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sound-wrong"
+      src="assets/audio/losing.wav"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sound-levelup"
+      src="assets/audio/levelup.wav"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sound-achievement"
+      src="assets/audio/achievement.wav"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sound-lifeLost"
+      src="assets/audio/lifelost.wav"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sound-gameover"
+      src="assets/audio/gameover.wav"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sound-laught"
+      src="assets/audio/laught.wav"
+      preload="auto"
+    ></audio>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/quiz.js"></script>
+  </body>
+</html>
